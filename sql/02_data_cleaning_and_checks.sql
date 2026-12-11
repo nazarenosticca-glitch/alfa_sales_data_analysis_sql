@@ -36,7 +36,7 @@ SELECT
     TRIM(citta)   AS citta,
     TRIM(regione) AS regione,
     CASE
-        WHEN email IS NULL OR TRIM(email) = '' THEN 'Not available'
+        WHEN email IS NULL OR TRIM(email) = '' THEN 'Da richiedere'
         ELSE LOWER(TRIM(email))
     END AS email_pulita
 FROM raw_clienti;
@@ -49,13 +49,13 @@ SELECT
     v.ordine,
     v.data,
     TRIM(v.cliente)   AS cliente,
-    COALESCE(c.settore, 'Unspecified') AS settore,
-    COALESCE(c.citta, 'Unspecified')   AS citta,
+    COALESCE(c.settore, 'Non specificato') AS settore,
+    COALESCE(c.citta, 'Non specificato')   AS citta,
     TRIM(v.agente)    AS agente,
-    COALESCE(NULLIF(TRIM(v.regione), ''), c.regione, a.regione, 'Unspecified') AS regione,
-    COALESCE(NULLIF(TRIM(v.canale), ''), 'Unspecified') AS canale,
+    COALESCE(NULLIF(TRIM(v.regione), ''), c.regione, a.regione, 'Non specificato') AS regione,
+    COALESCE(NULLIF(TRIM(v.canale), ''), 'Non specificato') AS canale,
     TRIM(v.prodotto)  AS prodotto,
-    COALESCE(NULLIF(TRIM(v.categoria), ''), l.categoria, 'Unspecified') AS categoria,
+    COALESCE(NULLIF(TRIM(v.categoria), ''), l.categoria, 'Non specificato') AS categoria,
     v.quantita,
     COALESCE(v.prezzo, l.prezzo, 0) AS prezzo_unitario,
     COALESCE(v.costo, l.costo, 0)   AS costo_unitario,
@@ -65,9 +65,9 @@ SELECT
     ROUND(COALESCE(v.importo, 0) - (v.quantita * COALESCE(v.costo, l.costo, 0)), 2) AS margine_lordo,
     v.stato,
     CASE
-        WHEN v.stato = 'Annullato' THEN 'Canceled'
-        WHEN COALESCE(v.sconto, 0) >= 1.00 THEN '100% Discount'
-        ELSE 'Valid'
+        WHEN v.stato = 'Annullato' THEN 'Cancellato'
+        WHEN COALESCE(v.sconto, 0) >= 1.00 THEN 'Sconto 100%'
+        ELSE 'Conforme'
     END AS stato_qualita
 FROM raw_vendite v
 LEFT JOIN raw_clienti c  ON TRIM(v.cliente)  = TRIM(c.cliente)
