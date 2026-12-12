@@ -4,7 +4,7 @@ DROP VIEW IF EXISTS v_report_cda;
 
 CREATE VIEW v_report_cda AS
 SELECT
-    strftime('%Y-%m', data) AS mese,
+    strftime('%m-%Y', data) AS mese,
     regione,
     categoria,
     canale,
@@ -13,7 +13,7 @@ SELECT
     ROUND(SUM(importo_netto), 2) AS fatturato_netto,
     ROUND(SUM(costo_totale), 2) AS costo_totale,
     ROUND(SUM(margine_lordo), 2) AS margine_lordo,
-    ROUND(COALESCE(SUM(margine_lordo) * 100.0 / NULLIF(SUM(importo_netto), 0), 0), 2) AS margine_pct
+    CONCAT(ROUND(COALESCE(SUM(margine_lordo) * 100.0 / NULLIF(SUM(importo_netto), 0), 0), 2), '%') AS margine_pct
 FROM v_vendite_arricchite
 WHERE stato <> 'Annullato'
 GROUP BY strftime('%Y-%m', data), regione, categoria, canale;
@@ -54,7 +54,7 @@ SELECT
     categoria,
     COUNT(ordine) AS numero_ordini,
     SUM(quantita) AS unita_vendute,
-    ROUND(AVG(sconto) * 100.0, 2) AS sconto_medio_pct,
+    ROUND(AVG(sconto_pct) * 100.0, 2) AS sconto_medio_pct,
     ROUND(SUM(importo_netto), 2) AS fatturato_netto,
     ROUND(SUM(margine_lordo), 2) AS margine_lordo,
     ROUND(COALESCE(SUM(margine_lordo) * 100.0 / NULLIF(SUM(importo_netto), 0), 0), 2) AS margine_pct
