@@ -13,7 +13,7 @@ GROUP BY data, cliente, agente, prodotto, quantita, importo
 HAVING COUNT(*) > 1
 ORDER BY data;
 
--- Orders breakdown by status (e.g. 'Annullato' vs active)
+-- Orders breakdown by status (e.g. 'Annullato' vs 'Consegnato' or 'In corso')
 SELECT stato, COUNT(*) AS orders, ROUND(SUM(importo), 2) AS total_amount
 FROM raw_vendite
 GROUP BY stato;
@@ -60,7 +60,7 @@ SELECT
     COALESCE(v.prezzo, l.prezzo, 0) AS prezzo_unitario,
     COALESCE(v.costo, l.costo, 0)   AS costo_unitario,
     ROUND(v.quantita * COALESCE(v.costo, l.costo, 0), 2) AS costo_totale,
-    COALESCE(v.sconto, 0) AS sconto,
+    CONCAT(CAST(COALESCE(v.sconto, 0) * 100 AS INT), '%') AS sconto_pct,
     ROUND(COALESCE(v.importo, 0), 2) AS importo_netto,
     ROUND(COALESCE(v.importo, 0) - (v.quantita * COALESCE(v.costo, l.costo, 0)), 2) AS margine_lordo,
     v.stato,
