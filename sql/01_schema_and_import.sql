@@ -44,4 +44,4 @@ CREATE TABLE raw_vendite (
     stato       VARCHAR(50)
 );
 
--- Import the 4 CSVs from data/raw/ via DB Browser GUI (e.g. separator ';')
+-- Import the 4 CSVs from data/raw/ via DB Browser (e.g. separator ';')
