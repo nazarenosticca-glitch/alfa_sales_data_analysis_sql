@@ -33,7 +33,7 @@ SELECT
     COUNT(v.ordine) AS ordini_validi,
     ROUND(COALESCE(SUM(v.importo_netto), 0), 2) AS fatturato_maturato,
     ROUND(COALESCE(SUM(v.margine_lordo), 0), 2) AS margine_maturato,
-    ROUND(COALESCE(SUM(v.importo_netto) * 100.0 / NULLIF(a.obiettivo, 0), 0), 2) AS pct_raggiungimento_obiettivo,
+    CONCAT(ROUND(SUM(v.importo_netto) * 100.0 / NULLIF(a.obiettivo, 0), 2), '%') AS pct_raggiungimento_obiettivo,
     ROUND(COALESCE(SUM(v.importo_netto), 0) * COALESCE(a.tariffa, 0), 2) AS provvigioni_stimate
 FROM raw_agenti a
 LEFT JOIN v_vendite_arricchite v
