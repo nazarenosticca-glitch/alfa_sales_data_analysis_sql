@@ -57,7 +57,7 @@ SELECT
     ROUND(AVG(sconto_pct) * 100.0, 2) AS sconto_medio_pct,
     ROUND(SUM(importo_netto), 2) AS fatturato_netto,
     ROUND(SUM(margine_lordo), 2) AS margine_lordo,
-    ROUND(COALESCE(SUM(margine_lordo) * 100.0 / NULLIF(SUM(importo_netto), 0), 0), 2) AS margine_pct
+    CONCAT(ROUND(SUM(margine_lordo) * 100.0 / NULLIF(SUM(importo_netto), 0), 2), '%') AS margine_pct
 FROM v_vendite_arricchite
 WHERE stato <> 'Annullato'
 GROUP BY prodotto, categoria;
