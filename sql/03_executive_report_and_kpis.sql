@@ -18,7 +18,7 @@ FROM v_vendite_arricchite
 WHERE stato <> 'Annullato'
 GROUP BY strftime('%Y-%m', data), regione, categoria, canale;
 
-SELECT * FROM v_report_cda ORDER BY mese, regione, fatturato_netto DESC;
+SELECT * FROM v_report_cda ORDER BY mese ASC;
 
 
 -- 2. AGENT PERFORMANCE (e.g. export to data/processed/performance_agenti.csv)
